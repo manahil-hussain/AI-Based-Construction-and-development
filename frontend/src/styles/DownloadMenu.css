@@ -1,0 +1,291 @@
+/* Download Menu Styles */
+
+.download-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  backdrop-filter: blur(4px);
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.download-menu-content {
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.download-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.download-menu-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.download-menu-close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #a2a2a7;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.download-menu-close:hover {
+  color: #ffffff;
+}
+
+.download-menu-body {
+  padding: 24px;
+}
+
+.download-instruction {
+  font-size: 0.95rem;
+  color: #e5e5ea;
+  margin: 0 0 20px 0;
+  font-weight: 500;
+}
+
+.format-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.format-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.format-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.format-option input[type="radio"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.format-option:hover:not(:has(input:disabled)) {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.format-option.selected {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.format-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.format-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.format-desc {
+  font-size: 0.8rem;
+  color: #a2a2a7;
+}
+
+.download-menu-footer {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.download-cancel-btn,
+.download-confirm-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.download-cancel-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e5ea;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.download-cancel-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.download-confirm-btn {
+  background: #ffffff;
+  color: #000000;
+}
+
+.download-confirm-btn:hover:not(:disabled) {
+  background: #f2f2f7;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.download-cancel-btn:disabled,
+.download-confirm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Light theme support */
+.theme-light .download-menu-content {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.theme-light .download-menu-header {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.theme-light .download-menu-header h3 {
+  color: #0f172a;
+}
+
+.theme-light .download-menu-close {
+  color: #475569;
+}
+
+.theme-light .download-menu-close:hover {
+  color: #0f172a;
+}
+
+.theme-light .download-instruction {
+  color: #334155;
+}
+
+.theme-light .format-option {
+  border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.theme-light .format-option:hover:not(:has(input:disabled)) {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+.theme-light .format-option.selected {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.25);
+  box-shadow: 0 0 12px rgba(15, 23, 42, 0.1);
+}
+
+.theme-light .format-name {
+  color: #0f172a;
+}
+
+.theme-light .format-desc {
+  color: #475569;
+}
+
+.theme-light .download-menu-footer {
+  border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.01);
+}
+
+.theme-light .download-cancel-btn {
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.theme-light .download-cancel-btn:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.12);
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+.theme-light .download-confirm-btn {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.theme-light .download-confirm-btn:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .download-menu-content {
+    border-radius: 8px;
+  }
+
+  .download-menu-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .format-option {
+    padding: 12px 12px;
+  }
+
+  .format-name {
+    font-size: 0.9rem;
+  }
+
+  .format-desc {
+    font-size: 0.75rem;
+  }
+}

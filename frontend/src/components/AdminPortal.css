@@ -1,0 +1,229 @@
+.admin-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #111827;
+  color: #f9fafb;
+  font-family: Arial, sans-serif;
+}
+
+.admin-login-page {
+  display: grid;
+  place-items: center;
+}
+
+.admin-login-card {
+  width: min(380px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  background: #1f2937;
+}
+
+.admin-login-card h1,
+.admin-login-card p {
+  margin: 0 0 8px;
+}
+
+.admin-login-card label {
+  font-size: 0.85rem;
+  color: #d1d5db;
+}
+
+.admin-login-card input {
+  padding: 10px 12px;
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+  background: #111827;
+  color: white;
+}
+
+.admin-login-card button,
+.admin-header button {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.admin-error {
+  color: #fca5a5;
+  margin: 8px 0;
+}
+
+.admin-status {
+  text-align: center;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.admin-header h1,
+.admin-header p {
+  margin: 0;
+}
+
+.admin-header p {
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.admin-header button {
+  margin: 0;
+  background: #374151;
+}
+
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 180px));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #1f2937;
+}
+
+.admin-summary strong {
+  font-size: 1.8rem;
+}
+
+.admin-panel {
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #1f2937;
+}
+
+.admin-panel h2 {
+  margin-top: 0;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-panel th,
+.admin-panel td {
+  padding: 10px;
+  border-bottom: 1px solid #374151;
+  text-align: left;
+  vertical-align: top;
+}
+
+.admin-panel th {
+  color: #d1d5db;
+}
+
+.admin-record-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-record-form input,
+.admin-record-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  font: inherit;
+}
+
+.admin-record-form textarea {
+  min-height: 72px;
+  grid-column: 1 / -1;
+  resize: vertical;
+}
+
+.admin-record-form button,
+.admin-panel-heading button,
+.admin-delete {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-record-form button {
+  width: fit-content;
+}
+
+.admin-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-delete {
+  background: #b91c1c;
+}
+
+.admin-access-note {
+  color: #9ca3af;
+  font-size: 0.78rem;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 6px;
+  min-width: 170px;
+}
+
+.admin-actions button,
+.admin-header button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-actions .admin-delete {
+  background: #b91c1c;
+}
+
+.admin-panel pre {
+  max-width: 280px;
+  max-height: 120px;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 700px) {
+  .admin-page {
+    padding: 18px;
+  }
+
+  .admin-record-form {
+    grid-template-columns: 1fr;
+  }
+}

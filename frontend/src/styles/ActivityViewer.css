@@ -1,0 +1,453 @@
+/* Activity Viewer Styles */
+
+.activity-viewer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  height: 100%;
+  overflow: hidden;
+  flex: 1;
+}
+
+.activity-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.activity-viewer-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.activity-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #a2a2a7;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.activity-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e5e5ea;
+  white-space: nowrap;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-select:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.filter-select:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.control-buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.export-btn,
+.clear-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.export-btn {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.export-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+}
+
+.clear-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ff9999;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.15);
+}
+
+.export-btn:disabled,
+.clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activity-table-wrapper {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.activity-table thead {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+  z-index: 10;
+}
+
+.activity-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: #e5e5ea;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.activity-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.2s;
+}
+
+.activity-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.activity-row td {
+  padding: 12px 16px;
+  color: #f2f2f7;
+  vertical-align: middle;
+}
+
+.timestamp-cell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: #a2a2a7;
+  white-space: nowrap;
+  min-width: 180px;
+}
+
+.type-cell {
+  min-width: 120px;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.description-cell {
+  min-width: 150px;
+  font-weight: 500;
+}
+
+.details-cell {
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.details-preview {
+  font-size: 0.8rem;
+  color: #a2a2a7;
+  line-height: 1.4;
+  max-height: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-item strong {
+  color: #d1d1d6;
+}
+
+.no-details {
+  color: #636366;
+}
+
+.no-activities {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  color: #636366;
+}
+
+.no-activities-icon {
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+.no-activities p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  color: #a2a2a7;
+}
+
+.no-activities small {
+  font-size: 0.85rem;
+  color: #636366;
+}
+
+.activity-footer {
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.8rem;
+  color: #636366;
+  text-align: center;
+}
+
+.activity-footer p {
+  margin: 0;
+}
+
+/* Light theme support */
+.theme-light .activity-viewer-container {
+  background: var(--bg-secondary);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.theme-light .activity-viewer-header {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.theme-light .activity-viewer-header h2 {
+  color: #0f172a;
+}
+
+.theme-light .stat-badge {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #475569;
+}
+
+.theme-light .activity-controls {
+  background: rgba(15, 23, 42, 0.02);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.theme-light .control-group label {
+  color: #334155;
+}
+
+.theme-light .filter-select {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+.theme-light .filter-select:hover {
+  background: rgba(15, 23, 42, 0.1);
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+.theme-light .filter-select:focus {
+  background: rgba(15, 23, 42, 0.12);
+  border-color: rgba(15, 23, 42, 0.25);
+}
+
+.theme-light .activity-table-wrapper {
+  border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.01);
+}
+
+.theme-light .activity-table thead {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.theme-light .activity-table th {
+  color: #334155;
+}
+
+.theme-light .activity-table tbody tr {
+  border-color: rgba(15, 23, 42, 0.04);
+}
+
+.theme-light .activity-table tbody tr:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.theme-light .activity-row td {
+  color: #0f172a;
+}
+
+.theme-light .timestamp-cell {
+  color: #475569;
+}
+
+.theme-light .description-cell {
+  color: #1e293b;
+}
+
+.theme-light .details-preview {
+  color: #475569;
+}
+
+.theme-light .detail-item strong {
+  color: #1e293b;
+}
+
+.theme-light .no-details {
+  color: #cbd5e1;
+}
+
+.theme-light .no-activities {
+  color: #cbd5e1;
+}
+
+.theme-light .no-activities p {
+  color: #475569;
+}
+
+.theme-light .activity-footer {
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #cbd5e1;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .activity-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .control-buttons {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .export-btn,
+  .clear-btn {
+    flex: 1;
+  }
+
+  .details-cell {
+    display: none;
+  }
+
+  .activity-table th:last-child,
+  .activity-table td:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .activity-viewer-container {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .activity-viewer-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .activity-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .activity-table {
+    font-size: 0.8rem;
+  }
+
+  .activity-table th,
+  .activity-table td {
+    padding: 8px 12px;
+  }
+
+  .timestamp-cell {
+    min-width: 140px;
+    font-size: 0.75rem;
+  }
+
+  .type-badge {
+    padding: 3px 8px;
+    font-size: 0.7rem;
+  }
+}
